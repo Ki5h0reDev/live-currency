@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Currency Converter | Global Rates</title>
+    <!-- Premium Fonts: Poppins for Headings, Inter for Body -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="bg-shapes">
+        <div class="shape shape-1">€</div>
+        <div class="shape shape-2">$</div>
+        <div class="shape shape-3">£</div>
+        <div class="shape shape-4">¥</div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" width="24" height="24">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M15 8.5C14.315 7.81501 13.1087 7.33855 12 7.33855C10.8913 7.33855 9.68502 7.81501 9 8.5M9 15.5C9.68502 16.185 10.8913 16.6615 12 16.6615C13.1087 16.6615 14.315 16.185 15 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 6V18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                Converter<span class="logo-bold">Pro</span>
+            </a>
+            <div class="nav-links">
+                <a href="#converter">Converter</a>
+                <a href="#insights">Market Insights</a>
+                <a href="#history">History</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" style="display:none;"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero & Converter Section -->
+        <section class="hero-section" id="converter">
+            <div class="container hero-content">
+                <div class="hero-text fade-in-up">
+                    <h1 class="hero-title">Convert Global Currencies <span class="gradient-text">Instantly.</span></h1>
+                    <p class="hero-subtitle">Experience enterprise-grade accuracy with real-time exchange rates. Fast, secure, and delightfully simple to use.</p>
+                </div>
+
+                <!-- Converter Card -->
+                <div class="converter-card glass-panel fade-in-up delay-1">
+                    <div class="converter-grid">
+                        <div class="input-col">
+                            <label class="input-label" for="amount">Amount</label>
+                            <div class="input-wrapper">
+                                <span class="input-symbol" id="from-symbol">$</span>
+                                <input type="number" id="amount" value="1.00" min="0" step="any" placeholder="0.00">
+                            </div>
+                        </div>
+
+                        <div class="select-col">
+                            <label class="input-label">From</label>
+                            <div class="custom-select" id="from-select">
+                                <div class="select-trigger">
+                                    <div class="selected-val">
+                                        <img src="" alt="" class="flag-icon" id="from-flag">
+                                        <span class="currency-code" id="from-code">USD</span>
+                                    </div>
+                                    <span class="chevron">▼</span>
+                                </div>
+                                <div class="dropdown-menu">
+                                    <div class="search-box">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                                        <input type="text" class="search-input" placeholder="Search...">
+                                    </div>
+                                    <ul class="options-list"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="swap-col">
+                            <button class="swap-btn" id="swap-btn" aria-label="Swap Currencies">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M8 7L4 11M4 11L8 15M4 11H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 17L20 13M20 13L16 9M20 13H4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="matrix(-1 0 0 -1 24 24)"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="select-col">
+                            <label class="input-label">To</label>
+                            <div class="custom-select" id="to-select">
+                                <div class="select-trigger">
+                                    <div class="selected-val">
+                                        <img src="" alt="" class="flag-icon" id="to-flag">
+                                        <span class="currency-code" id="to-code">EUR</span>
+                                    </div>
+                                    <span class="chevron">▼</span>
+                                </div>
+                                <div class="dropdown-menu">
+                                    <div class="search-box">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                                        <input type="text" class="search-input" placeholder="Search...">
+                                    </div>
+                                    <ul class="options-list"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="converter-footer">
+                        <div class="rate-status">
+                            <div class="loader" id="rate-loader"></div>
+                            <p class="rate-text" id="live-rate-text">1 USD = 0.92 EUR</p>
+                            <p class="rate-meta">Mid-market exchange rate at <span id="rate-time"></span></p>
+                        </div>
+                        <button class="btn btn-primary" id="convert-btn">Convert Now</button>
+                    </div>
+
+                    <div class="result-area" id="result-area">
+                        <h2 class="result-value"><span id="result-amount">0.92</span> <span id="result-currency" class="result-currency-code">EUR</span></h2>
+                        <p class="result-subtext" id="result-equation">1.00 USD = 0.92 EUR</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Insights Section -->
+        <section class="insights-section fade-in-up delay-2" id="insights">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Market Insights</h2>
+                    <p>Discover real-time currency facts and top performers in the financial world.</p>
+                </div>
+                
+                <div class="insights-grid">
+                    <!-- Detail Card 1 -->
+                    <div class="insight-card glass-panel">
+                        <div class="card-icon blue-gradient">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <h3>Top Traded Currencies</h3>
+                        <p>The USD, EUR, and JPY dominate global forex markets, accounting for roughly 80% of daily transactions.</p>
+                        <div class="pill-group mt-3">
+                            <span class="pill">#1 USD</span>
+                            <span class="pill">#2 EUR</span>
+                            <span class="pill">#3 JPY</span>
+                        </div>
+                    </div>
+
+                    <!-- Detail Card 2 -->
+                    <div class="insight-card glass-panel" id="base-currency-card">
+                        <div class="card-icon green-gradient">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 18V6"/></svg>
+                        </div>
+                        <h3>Selected Currency Profile</h3>
+                        <div class="profile-details" id="currency-profile">
+                            <div class="prof-row"><span>Name:</span> <strong id="prof-name">United States Dollar</strong></div>
+                            <div class="prof-row"><span>Symbol:</span> <strong id="prof-symbol">$</strong></div>
+                            <div class="prof-row"><span>Type:</span> <strong>Fiat Currency</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Detail Card 3 -->
+                    <div class="insight-card glass-panel">
+                        <div class="card-icon purple-gradient">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <h3>Live Network Status</h3>
+                        <p>Exchange rates are powered by open global forex networks offering robust and resilient real-time rate updates.</p>
+                        <div class="status-indicator mt-3">
+                            <span class="pulse"></span> API Connected & Active
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="history-section fade-in-up" id="history">
+            <div class="container">
+                <div class="history-header flex-between">
+                    <div>
+                        <h2>Recent Conversions</h2>
+                        <p>Your local conversion history saved for convenience.</p>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" id="clear-history">Clear History</button>
+                </div>
+
+                <div class="history-list glass-panel" id="history-list">
+                    <!-- JS populated items -->
+                    <div class="empty-history" id="empty-history">
+                        <p>No recent conversions yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p>&copy; 2026 ConverterPro. Live rates subject to market variations.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

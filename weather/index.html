@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherSphere | Premium Weather Forecast</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-default">
+
+    <!-- CSS animated background elements -->
+    <div class="weather-background" id="weather-bg">
+        <!-- JS will inject particles like rain drops or stars here based on weather -->
+        <div class="glass-overlay"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar glass-navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="globe-icon">🌍</div>
+                <span>Weather<span class="highlight">Sphere</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#forecast">Forecast</a>
+                <a href="#history">Countries</a>
+            </div>
+            <div class="nav-controls">
+                <button class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                    <span class="icon-sun">☀️</span>
+                    <span class="icon-moon" style="display:none;">🌙</span>
+                </button>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container main-content" id="home">
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-wrapper">
+                <div class="search-box glass-panel">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="Search any city, region, or country worldwide..."
+                        autocomplete="off">
+                    <button id="location-btn" class="icon-btn" aria-label="Use Current Location">📍</button>
+                </div>
+                <!-- Autocomplete Dropdown -->
+                <div class="dropdown glass-panel hidden" id="search-dropdown">
+                    <ul id="search-results">
+                        <!-- JS injected list items -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard / Layout -->
+        <div id="weather-dashboard" class="dashboard-grid hidden">
+
+            <!-- Main Current Weather Card -->
+            <section class="current-weather-card glass-panel fade-in delay-1">
+                <div class="location-header">
+                    <div id="cw-location-details">
+                        <h2 id="cw-city">London</h2>
+                        <div class="country-pill">
+                            <img id="cw-flag" src="https://flagcdn.com/w40/gb.png" alt="UK" class="flag-icon">
+                            <span id="cw-country">United Kingdom</span>
+                        </div>
+                    </div>
+                    <div class="date-time" id="cw-datetime">Monday, 10:00 AM</div>
+                </div>
+
+                <div class="main-weather-display">
+                    <div class="temperature-block">
+                        <h1 class="current-temp" id="cw-temp">22°</h1>
+                        <p class="feels-like">Feels like <span id="cw-feels-like">24°</span></p>
+                    </div>
+                    <div class="weather-icon-block">
+                        <div class="weather-emoji animated-icon" id="cw-icon">☀️</div>
+                        <p class="condition-text" id="cw-condition">Sunny</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Details Grid -->
+            <section class="details-grid fade-in delay-2">
+                <!-- Humidity -->
+                <div class="detail-card glass-panel">
+                    <div class="dt-icon">💧</div>
+                    <div class="dt-info">
+                        <span class="dt-label">Humidity</span>
+                        <h3 class="dt-value" id="dt-humidity">45%</h3>
+                    </div>
+                </div>
+                <!-- Wind -->
+                <div class="detail-card glass-panel">
+                    <div class="dt-icon">💨</div>
+                    <div class="dt-info">
+                        <span class="dt-label">Wind Speed</span>
+                        <h3 class="dt-value" id="dt-wind">12 km/h</h3>
+                    </div>
+                </div>
+                <!-- Pressure -->
+                <div class="detail-card glass-panel">
+                    <div class="dt-icon">⏱</div>
+                    <div class="dt-info">
+                        <span class="dt-label">Pressure</span>
+                        <h3 class="dt-value" id="dt-pressure">1012 hPa</h3>
+                    </div>
+                </div>
+                <!-- Sunset/Sunrise -->
+                <div class="detail-card glass-panel">
+                    <div class="dt-icon">🌅</div>
+                    <div class="dt-info">
+                        <span class="dt-label">Sunrise & Sunset</span>
+                        <h3 class="dt-value" id="dt-sun">06:20 &amp; 19:40</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hourly Forecast Slider -->
+            <section class="hourly-forecast-section fade-in delay-3" id="forecast">
+                <div class="section-header">
+                    <h3>24-Hour Forecast</h3>
+                </div>
+                <div class="hourly-slider glass-panel" id="hourly-slider">
+                    <!-- JS injected hourly cards -->
+                </div>
+            </section>
+
+            <!-- 7 Day Forecast List -->
+            <section class="daily-forecast-section fade-in delay-4">
+                <div class="section-header">
+                    <h3>7-Day Forecast</h3>
+                </div>
+                <div class="daily-list glass-panel" id="daily-list">
+                    <!-- JS injected daily rows -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Initial & Loading State -->
+        <div id="loading-state" class="state-container hidden">
+            <div class="spinner"></div>
+            <p>Fetching the latest atmosphere data...</p>
+        </div>
+
+        <!-- Welcome / History State -->
+        <div id="welcome-state" class="state-container fade-in">
+            <div class="welcome-text">
+                <h2>Welcome to WeatherSphere</h2>
+                <p>Search for a location to view beautiful, live meteorology data.</p>
+            </div>
+
+            <div class="recent-searches" id="history">
+                <h3 class="recent-title">Recent Locations</h3>
+                <div class="history-chips" id="history-chips">
+                    <!-- JS populated chips -->
+                    <p class="empty-history text-muted">No recent searches.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content text-center">
+            <p class="brand">WeatherSphere &copy; 2026</p>
+            <p class="credit">Powered by Open-Meteo Public API</p>
+            <div class="socials">
+                <a href="#">Github</a>
+                <a href="#">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
